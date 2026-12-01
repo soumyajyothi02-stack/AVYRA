@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { Home, Compass, Activity, Stethoscope, User } from 'lucide-react';
+import { Home, Compass, Activity, User } from 'lucide-react';
 import { ScreenType } from '../../types';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -11,14 +12,12 @@ interface BottomNavProps {
 export const BottomNav: React.FC<BottomNavProps> = ({ currentScreen, onNavigate }) => {
   const { t } = useLanguage();
 
-  // Hide on splash, onboarding, auth
   if (['splash', 'onboarding', 'auth'].includes(currentScreen)) return null;
 
   const navItems: { screen: ScreenType; label: string; icon: React.ElementType }[] = [
     { screen: 'home', label: t('nav_home', 'Home'), icon: Home },
     { screen: 'travel', label: 'Journey', icon: Compass },
     { screen: 'tracker', label: 'Tracker', icon: Activity },
-    { screen: 'chat', label: 'AI Assistant', icon: Stethoscope },
     { screen: 'profile', label: t('nav_profile', 'Profile'), icon: User },
   ];
 
