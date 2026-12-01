@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { ScreenType, UserProfile, JourneyRecord, SymptomLog, VisualCuesConfig, SensorReading } from './types';
 import { StorageService } from './utils/storage';
@@ -20,7 +21,6 @@ import { InstantReliefScreen } from './screens/InstantReliefScreen';
 import { InsightsScreen } from './screens/InsightsScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { VoiceAssistantScreen } from './screens/VoiceAssistantScreen';
-import { DrSolaChatScreen } from './screens/DrSolaChatScreen';
 import { SymptomTrackerScreen } from './screens/SymptomTrackerScreen';
 import { MapsExplorerScreen } from './screens/MapsExplorerScreen';
 import { VestibularScienceScreen } from './screens/VestibularScienceScreen';
@@ -145,8 +145,6 @@ export default function App() {
         return t('profile_settings', 'Profile & Settings');
       case 'voice':
         return t('voice_companion', 'Voice Companion');
-      case 'chat':
-        return t('dr_sola_ai', 'AI Relief Assistant');
       case 'maps':
         return t('rest_stops', 'Route & Rest Navigator');
       case 'science':
@@ -181,7 +179,7 @@ export default function App() {
       <Header
         currentScreen={currentScreen}
         onNavigate={handleNavigate}
-        showBack={['voice', 'chat', 'maps', 'science'].includes(currentScreen)}
+        showBack={['voice', 'maps', 'science'].includes(currentScreen)}
         onBack={() => handleNavigate('home')}
         title={getHeaderTitle()}
         onOpenPrivacyDisclaimer={() => setShowSafetyModal(true)}
@@ -283,15 +281,6 @@ export default function App() {
           <VoiceAssistantScreen onNavigate={handleNavigate} />
         )}
 
-        {currentScreen === 'chat' && (
-          <DrSolaChatScreen
-            onNavigate={handleNavigate}
-            profile={profile}
-            symptoms={symptoms}
-            journeys={journeys}
-          />
-        )}
-
         {currentScreen === 'maps' && (
           <MapsExplorerScreen onNavigate={handleNavigate} />
         )}
@@ -301,7 +290,7 @@ export default function App() {
         )}
       </div>
 
-      {/* Fixed Bottom Navigation (5 Sections) */}
+      {/* Fixed Bottom Navigation (4 Sections) */}
       <BottomNav
         currentScreen={currentScreen}
         onNavigate={handleNavigate}
