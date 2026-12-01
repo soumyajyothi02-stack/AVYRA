@@ -12,7 +12,6 @@ export type ScreenType =
   | 'tracker'
   | 'analytics'
   | 'voice'
-  | 'chat'
   | 'maps'
   | 'science'
   | 'settings';
